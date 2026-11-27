@@ -15,7 +15,7 @@ void T3_DetermineCombatRound( object oIntruder = OBJECT_INVALID, int nAI_Difficu
 void T3_OgrePrevention(){
     string sColor = MyColor( OBJECT_SELF );
     string sMyCirlce = "WP_CIRCLE_" + sColor;
-    SpeakString(IntToString(GetTimer(sMyCirlce)), TALKVOLUME_SHOUT);
+    // SpeakString(IntToString(GetTimer(sMyCirlce)), TALKVOLUME_SHOUT);
     SetLocalString(OBJECT_SELF, "TARGET", sMyCirlce);
 }
 
@@ -77,6 +77,7 @@ float T3_GetTargetValue(object oData, string sWaypoint,
 }
 
 
+// Decides what target to send a character to, depending on the heatmap values and provided weights
 string T3_GetTarget(
     float fWPBias_CircleRed = 0.0,
     float fWPBias_Altar_Red_1 = 0.0,
@@ -223,6 +224,7 @@ void T3_DisplayHeatmapValue (string sWpName, int iXLocationMod = 0, int iYLocati
 }
 
 void T3_DisplayHeatmap() {
+    return; // Disabled for submission!
     // With help from: https://nwnlexicon.com/PostString
     object oData = GetObjectByTag("WP_" + MyColor() + "_4");
     int nFadeOut = 0x00000000;
@@ -434,7 +436,7 @@ void T3_UserDefined( int Event )
 
         // Whenever the NPC dies.
         case EVENT_DEATH:
-            SpeakString("Wilhelm scream");
+            // SpeakString("Wilhelm scream");
             break;
 
         // When the NPC has just been spawned.

@@ -67,7 +67,7 @@ float T4_GetTargetValue(object oData, string sWaypoint,
     return fValue + fDistancePenalty;
 }
 
-
+// Decides what target to send a character to, depending on the heatmap values and provided weights
 string T4_GetTarget(
     float fWPBias_CircleRed = 0.0,
     float fWPBias_Altar_Red_1 = 0.0,
@@ -214,6 +214,7 @@ void T4_DisplayHeatmapValue (string sWpName, int iXLocationMod = 0, int iYLocati
 }
 
 void T4_DisplayHeatmap() {
+    return; // Disabled for submission!
     // With help from: https://nwnlexicon.com/PostString
     object oData = GetObjectByTag("WP_" + MyColor() + "_4");
     int nFadeOut = 0x00000000;
@@ -419,7 +420,7 @@ void T4_UserDefined( int Event )
 
         // Whenever the NPC dies.
         case EVENT_DEATH:
-            SpeakString("Wilhelm scream");
+            // SpeakString("Wilhelm scream");
             break;
 
         // When the NPC has just been spawned.

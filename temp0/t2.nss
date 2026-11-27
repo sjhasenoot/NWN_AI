@@ -15,7 +15,7 @@ void T2_DetermineCombatRound( object oIntruder = OBJECT_INVALID, int nAI_Difficu
 void T2_OgrePrevention(){
     string sColor = MyColor( OBJECT_SELF );
     string sMyCirlce = "WP_CIRCLE_" + sColor;
-    SpeakString(IntToString(GetTimer(sMyCirlce)), TALKVOLUME_SHOUT);
+    // SpeakString(IntToString(GetTimer(sMyCirlce)), TALKVOLUME_SHOUT);
 
     if (GetTimer(sMyCirlce) > 2){
         //ClearAllActions(OBJECT_SELF);
@@ -60,7 +60,7 @@ float T2_GetTargetValue(object oData, string sWaypoint,
 {
     float fScore = GetLocalFloat(oData, sWaypoint + "_COMBINED");
 
-    // Bias toward zero; clamp if the bias crosses zero.
+    // Bias toward zero and clamp if the bias crosses zero.
     if (fScore > 0.0) {
         fScore += 5.0; // Adds a base score so that biases can have a bigger effect on decisionmaking (didn't work as a parameter for some reason but can be changed)
         fScore -= fBias;
@@ -71,7 +71,7 @@ float T2_GetTargetValue(object oData, string sWaypoint,
         if (fScore > 0.0) fScore = 0.0;
     }
 
-    // Square the transformed score; cap the distance penalty.
+    // Square the transformed score and cap the distance penalty.
     float fValue = fScore * fScore;
     float fDistancePenalty = GetDistanceBetween(
         OBJECT_SELF, GetObjectByTag(sWaypoint)
@@ -83,7 +83,7 @@ float T2_GetTargetValue(object oData, string sWaypoint,
     return fValue + fDistancePenalty;
 }
 
-
+// Decides what target to send a character to, depending on the heatmap values and provided weights
 string T2_GetTarget(
     float fWPBias_CircleRed = 0.0,
     float fWPBias_Altar_Red_1 = 0.0,
@@ -199,6 +199,7 @@ void T2_UpdateHeatmap() {
     T2_UpdateHeatmapPoint(sLocation, sDataTarget);
 }
 
+// This function plots a heatmap value on the screen (disabled for submission!)
 void T2_DisplayHeatmapValue (string sWpName, int iXLocationMod = 0, int iYLocationMod = 0,  int nFadeOut = 0x00000000) {
     object oData = GetObjectByTag("WP_" + MyColor() + "_4");
 
@@ -226,10 +227,11 @@ void T2_DisplayHeatmapValue (string sWpName, int iXLocationMod = 0, int iYLocati
     }
 
     PostString(GetFirstPC(), FloatToString(iScoreCombined, 2, 1), 65 + iXLocationMod + (MyColor() == "RED") * iLocAddition , 0 + iYLocationMod, SCREEN_ANCHOR_CENTER , 60.0, iScoreColor, nFadeOut);
-
 }
 
+// This function displays the heatmap value in an easy to interpret way on the player's screen (disabled for submission!)
 void T2_DisplayHeatmap() {
+    return;
     // With help from: https://nwnlexicon.com/PostString
     object oData = GetObjectByTag("WP_" + MyColor() + "_4");
     int nFadeOut = 0x00000000;
@@ -319,6 +321,7 @@ void T2_HeartBeat()
         float fIsBlue = IntToFloat(MyColor()=="BLUE");
         float fIsRed = IntToFloat(MyColor()=="RED");
 
+        // Here, the weights for the target are defined, depending on the team of the player and whether that team is in control of the given altar
         sTarget = T2_GetTarget(
         fIsBlue * -50.0 - 1.0,
         fIsRed * 3.0 + 1.5 * IntToFloat(ClaimerOf(ALTAR_RED_1) == "") + 0.5,
@@ -364,7 +367,7 @@ void T2_Spawn()
     SetLocalString( OBJECT_SELF, "TARGET", sTarget );
     ActionMoveToLocation( GetLocation( GetObjectByTag( GetLocalString(OBJECT_SELF, "TARGET") ) ), TRUE );
 
-    // Set colors (doesn't work in Initialize function for some reason, so it's here.)
+    // Set colors (doesn't work in Initialize function for some reason, so it's here.) Only used for displaying heatmap!
     int nColourRed = 0xFF0000FF;
     int nColourBlue = 0x0000FFFF;
     int nColourDarkRed = 0x9B0000FF;
@@ -380,20 +383,6 @@ void T2_Spawn()
     SetLocalInt(GetObjectByTag("WP_" + MyColor() + "_4"), "COLOR_WHITE", nColourWhite);
     SetLocalInt(GetObjectByTag("WP_" + MyColor() + "_4"), "COLOR_PURPLE", nColourPurple);
 }
-
-
-// // Called when the NPC is actively being attacked.
-// void T2_In_Battle()
-// {
-//     if (IsWizard(OBJECT_SELF)){
-//         int nIndex;
-//         for (nIndex = 1; nIndex <= 3; nIndex++)
-//             {
-//                 SpeakString("AAAAAAa! I wanna leave!", TALKVOLUME_SHOUT);
-//                 TalentFlee(GetLastAttacker(OBJECT_SELF));
-//             }
-//     }
-// }
 
 // This function is called when certain events take place, after the standard
 // NWN handling of these events has been performed.
@@ -433,7 +422,7 @@ void T2_UserDefined( int Event )
 
         // Whenever the NPC dies.
         case EVENT_DEATH:
-            SpeakString("Wilhelm scream");
+            // SpeakString("Wilhelm scream");
             break;
 
         // When the NPC has just been spawned.
